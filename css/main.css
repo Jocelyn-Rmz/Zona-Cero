@@ -56,3 +56,29 @@ a,button,input,select{pointer-events:auto}
 #overlay{position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; background:rgba(0,0,0,.7); z-index:2}
 #overlay button{background:transparent; border:1px solid #fff; border-radius:4px; color:#fff; padding:12px 18px}
 #notSupported{width:50%; margin:20px auto; background:#f00; padding:10px}
+
+/* ======= Splash bonita ======= */
+:root{--glass:rgba(255,255,255,.08);--acc:#ff7a18;--acc2:#66d2ff;--txt:#e6f2ff}
+html,body{margin:0;height:100%;background:#0b1220;color:var(--txt);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+#loading,#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10}
+.splash{width:min(780px,92vw);padding:28px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(10,18,36,.85),rgba(10,18,36,.55));
+box-shadow:0 10px 40px rgba(0,0,0,.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);text-align:center}
+.logo{font-size:44px;font-weight:900;letter-spacing:.5px;margin-bottom:6px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{opacity:.95;margin-bottom:18px}
+kbd{background:var(--glass);border:1px solid rgba(255,255,255,.15);border-bottom-color:rgba(0,0,0,.35);padding:3px 7px;border-radius:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;opacity:.95}
+.btnPrimary{margin-top:16px;display:inline-block;padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:800;color:#001b14;background:linear-gradient(180deg,var(--acc),#ff5a00);box-shadow:0 10px 25px rgba(255,122,24,.35)}
+.btnPrimary:hover{transform:translateY(-1px)}
+.bar{width:100%;height:12px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.small{opacity:.85;font-size:12px}
+.ui-hide{pointer-events:none;animation:fadeOut .24s ease forwards}
+@keyframes fadeOut{to{opacity:0;transform:translateY(6px)}}
+#hud{position:absolute;inset:0;pointer-events:none}
+#cross{position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid rgba(0,0,0,.7);border-radius:2px}
+.badge{position:absolute;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font:600 14px system-ui}
+#timer{left:16px;top:12px}
+#score{right:16px;top:12px}
+#minimap{position:absolute;left:12px;top:12px;width:220px;height:220px;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);border-radius:6px;pointer-events:none}
+.toasts{position:absolute;left:50%;top:16%;transform:translateX(-50%);display:flex;gap:8px;flex-direction:column;align-items:center}
+.toast{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);font-weight:700}
