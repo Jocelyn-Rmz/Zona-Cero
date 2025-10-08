@@ -1,89 +1,58 @@
-body {
-  margin: 0;
-  background-color: #000;
-  color: #fff;
-  font-family: Monospace;
-  font-size: 13px;
-  line-height: 24px;
-  overscroll-behavior: none;
+/* ======= Base ======= */
+:root{
+  --glass: rgba(0,0,0,.35);
+  --txt: #fff;
+  --brand: #39e08f;
+  --gold: #ffd700;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#000; color:#fff;
+  font-family:system-ui,Segoe UI,Roboto,Arial; font-size:14px; line-height:1.6;
+  overscroll-behavior:none; user-select:none;
+}
+a{color:#ff0; text-decoration:none} a:hover{text-decoration:underline}
+button{cursor:pointer; text-transform:uppercase}
+a,button,input,select{pointer-events:auto}
+
+/* ======= Info / GUI ======= */
+#info{position:absolute; top:0; width:100%; padding:10px; text-align:center; z-index:1; pointer-events:none}
+.lil-gui{z-index:2 !important}
+@media (max-width:640px){
+  .lil-gui.root{right:auto; top:auto; bottom:0; left:0; max-height:50%; max-width:80%}
 }
 
-a {
-  color: #ff0;
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
-}
+/* ======= Util ======= */
+.ui-abs{position:absolute; inset:0}
+.ui-center{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px}
+.ui-card{background:var(--glass); color:var(--txt); font:600 14px system-ui; border-radius:10px; padding:10px 16px}
+.ui-btn{pointer-events:auto; padding:10px 16px; border-radius:10px; border:none; background:var(--brand); color:#002; font-weight:700; cursor:pointer}
+.ui-muted{opacity:.9}
+.ui-hide{display:none !important}
 
-button {
-  cursor: pointer;
-  text-transform: uppercase;
-}
+/* ======= Loading ======= */
+#loading{position:absolute; inset:0; z-index:10; color:#fff; background:linear-gradient(180deg,#0e1726,#0b1220)}
+#loading .title{font-size:26px; letter-spacing:.5px}
+#bar{width:min(420px,70vw); height:12px; background:rgba(255,255,255,.15); border-radius:999px; overflow:hidden}
+#bar>i{display:block; height:100%; width:0%; background:var(--brand)}
 
-#info {
-  position: absolute;
-  top: 0px;
-  width: 100%;
-  padding: 10px;
-  box-sizing: border-box;
-  text-align: center;
-  -moz-user-select: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  pointer-events: none;
-  z-index: 1; /* encima del canvas */
-}
+/* ======= HUD ======= */
+#hud{position:absolute; inset:0; pointer-events:none}
+#cross{position:absolute; left:50%; top:50%; width:12px; height:12px; transform:translate(-50%,-50%); border:2px solid rgba(0,0,0,.7); border-radius:2px}
+.badge{position:absolute; padding:6px 10px; background:var(--glass); color:#fff; font:600 14px system-ui; border-radius:8px}
+#score{right:16px; top:12px}
+#timer{left:16px; top:46px}
 
-a, button, input, select {
-  pointer-events: auto;
-}
+/* ======= Start Overlay ======= */
+#start{position:absolute; inset:0; z-index:5; background:rgba(0,0,0,.45); color:#fff; font:600 16px system-ui}
+#start .title{font-size:30px}
+#start .muted{font-size:13px; opacity:.9}
 
-.lil-gui {
-  z-index: 2 !important;
-}
+/* ======= Minimap ======= */
+#minimap{position:absolute; left:12px; top:12px; width:220px; height:220px; border:2px solid rgba(255,255,255,.6); background:rgba(0,0,0,.15); border-radius:6px; pointer-events:none}
 
-@media all and (max-width: 640px) {
-  .lil-gui.root {
-    right: auto;
-    top: auto;
-    max-height: 50%;
-    max-width: 80%;
-    bottom: 0;
-    left: 0;
-  }
-}
-
-/* Opcional: estilos para overlays si algún día los usas */
-#overlay {
-  position: absolute;
-  font-size: 16px;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  background: rgba(0, 0, 0, 0.7);
-}
-#overlay button {
-  background: transparent;
-  border: 1px solid rgb(255, 255, 255);
-  border-radius: 4px;
-  color: #ffffff;
-  padding: 12px 18px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-#notSupported {
-  width: 50%;
-  margin: auto;
-  background-color: #f00;
-  margin-top: 20px;
-  padding: 10px;
-}
+/* ======= Optional overlay ======= */
+#overlay{position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column; background:rgba(0,0,0,.7); z-index:2}
+#overlay button{background:transparent; border:1px solid #fff; border-radius:4px; color:#fff; padding:12px 18px}
+#notSupported{width:50%; margin:20px auto; background:#f00; padding:10px}
